@@ -1,8 +1,6 @@
 enum OrderStatus {
-  NEW
-  PROCESSING
-  SHIPPED
-  RECEIVED
+  CREATED
+  COMPLETED
   CANCELED
 
   @@map("order_status")
@@ -20,7 +18,7 @@ model Order {
   buyerId               String                  @map("buyer_id") @db.Uuid
   sellerId              String                  @map("seller_id") @db.Uuid
   productId             String                  @map("product_id") @db.Uuid
-  status                OrderStatus             @default(NEW)
+  status                OrderStatus             @default(CREATED)
   productName           String                  @map("product_name")
   unitPrice             Decimal                 @map("unit_price") @db.Decimal(12, 2)
   quantity              Int
