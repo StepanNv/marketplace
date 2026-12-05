@@ -1,6 +1,5 @@
 services:
-  db:
-    container_name: marketplace
+  postgres:
     image: postgres:18
     restart: always
     environment:
