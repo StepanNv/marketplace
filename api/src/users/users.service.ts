@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type {
   UserCreateInput,
@@ -22,26 +18,17 @@ export class UsersService {
     return this.prismaService.user.create({ data });
   }
 
-  public async getOne({ id }: { id: string }) {
-    if (!id) {
-      throw new BadRequestException('User ID is required');
-    }
+  public async getOneById(id: string) {
+    return this.prismaService.user.findUnique({ where: { id } });
+  }
 
-    const user = await this.prismaService.user.findUnique({
-      where: { id },
-    });
-
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
-
-    return user;
+  public async getOneByEmail(email: string) {
+    return this.prismaService.user.findUnique({ where: { email } });
   }
 
   public async updateOne(id: string, data: UserUpdateInput) {
-    const existingUser = await this.getOne({ id });
     return this.prismaService.user.update({
-      where: { id: existingUser.id },
+      where: { id },
       data,
     });
   }
