@@ -17,3 +17,4 @@ and a NestJS API that implements all the business logic.
 ## Peculiarities
 
 - The API is under active development. Development of the web application has yet to begin.
+- The project is currently being developed without tests.
