@@ -10,11 +10,7 @@ import type { User } from '../generated/prisma/client.js';
 import { UsersService } from '../users/users.service.js';
 import type { SignInDto } from './dto/sign-in.dto.js';
 import type { SignUpDto } from './dto/sign-up.dto.js';
-
-export type TJWTPayload = {
-  userId: User['id'];
-  refreshAfter: number;
-};
+import type { TJWTPayload } from './types/jwt-payload.type.js';
 
 @Injectable()
 export class AuthService {
@@ -48,8 +44,6 @@ export class AuthService {
       passwordHash,
     });
   }
-
-  public refresh() {}
 
   public async verifyJWT(token: string) {
     try {
