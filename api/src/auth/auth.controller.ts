@@ -5,6 +5,8 @@ import { AuthService } from './auth.service.js';
 import { ConfigService } from '@nestjs/config';
 import type { Response } from 'express';
 
+const JWT_COOKIE_NAME = 'JWT';
+
 @Controller('auth')
 export class AuthController {
   constructor(
@@ -31,8 +33,8 @@ export class AuthController {
   }
 
   @Post('sign-out')
-  public signOut() {
-    return this.authService.signOut();
+  public signOut(@Res({ passthrough: true }) res: Response) {
+    res.clearCookie(JWT_COOKIE_NAME);
   }
 
   @Post('refresh')
@@ -42,7 +44,7 @@ export class AuthController {
 
   private async giveJWT(id: string, res: Response) {
     const JWT = await this.authService.generateJWT(id);
-    res.cookie('JWT', JWT, {
+    res.cookie(JWT_COOKIE_NAME, JWT, {
       httpOnly: true,
       // secure: true,
       maxAge: this.configService.getOrThrow<number>('JWT_EXPIRES_SEC') * 1000,

@@ -49,8 +49,6 @@ export class AuthService {
     });
   }
 
-  public signOut() {}
-
   public refresh() {}
 
   public async verifyJWT(token: string) {
