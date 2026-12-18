@@ -16,6 +16,26 @@ import {
 export class ProductsService {
   constructor(private readonly prismaService: PrismaService) {}
 
+  public async getOneById(id: string) {
+    const product = await this.prismaService.product.findUnique({
+      where: { id, isActive: true },
+      include: {
+        seller: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            avatarUrl: true,
+          },
+        },
+      },
+    });
+
+    if (!product) throw new NotFoundException('Product not found');
+
+    return { ...product, price: this.formatProductPrice(product.price) };
+  }
+
   public async createOne(sellerId: string, dto: CreateProductDto) {
     const { name, description, price, availableQuantity } = dto;
     this.validatePrice(price);

@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -16,17 +17,24 @@ import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 import { ProductsService } from './products.service.js';
 
-@ApiCookieAuth('JWT')
-@UseGuards(JwtAuthGuard, SellerGuard)
 @Controller('products')
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
+  @Get(':id')
+  public getOneById(@Param('id', ParseUUIDPipe) id: string) {
+    return this.productsService.getOneById(id);
+  }
+
+  @ApiCookieAuth('JWT')
+  @UseGuards(JwtAuthGuard, SellerGuard)
   @Post()
   public createOne(@Req() req: AuthRequest, @Body() dto: CreateProductDto) {
     return this.productsService.createOne(req.user.userId, dto);
   }
 
+  @ApiCookieAuth('JWT')
+  @UseGuards(JwtAuthGuard, SellerGuard)
   @Patch(':id')
   public updateOne(
     @Param('id', ParseUUIDPipe) id: string,
