@@ -3,8 +3,8 @@ model Product {
   sellerId          String   @map("seller_id") @db.Uuid
   name              String
   description       String
-  photoUrl          String   @map("photo_url")
-  category          String
+  photoUrl          String?  @map("photo_url")
+  category          String?
   price             Decimal  @db.Decimal(12, 2)
   availableQuantity Int      @default(0) @map("available_quantity")
   isActive          Boolean  @default(true) @map("is_active")

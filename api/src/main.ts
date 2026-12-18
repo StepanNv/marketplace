@@ -22,6 +22,7 @@ async function bootstrap() {
     .setDescription('Some description')
     .setVersion('1.0')
     .addBearerAuth()
+    .addCookieAuth('JWT', { type: 'apiKey', in: 'cookie' }, 'JWT')
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);
