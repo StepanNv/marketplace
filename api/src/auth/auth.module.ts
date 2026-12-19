@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { JwtModule } from '@nestjs/jwt';
@@ -8,7 +8,7 @@ import { SellerGuard } from './guards/seller.guard.js';
 import { JwtCookieService } from './jwt-cookie.service.js';
 
 @Module({
-  imports: [JwtModule.register({}), UsersModule],
+  imports: [JwtModule.register({}), forwardRef(() => UsersModule)],
   controllers: [AuthController],
   providers: [AuthService, JwtCookieService, JwtAuthGuard, SellerGuard],
   exports: [
@@ -16,7 +16,7 @@ import { JwtCookieService } from './jwt-cookie.service.js';
     SellerGuard,
     AuthService,
     JwtCookieService,
-    UsersModule,
+    forwardRef(() => UsersModule),
   ],
 })
 export class AuthModule {}
