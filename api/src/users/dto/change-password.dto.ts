@@ -7,7 +7,7 @@ export class ChangePasswordDto {
   @IsNotEmpty()
   currentPassword: string;
 
-  @ApiProperty({ format: 'password', writeOnly: true, minLength: 8 })
+  @ApiProperty({ format: 'password', writeOnly: true })
   @IsString()
   @IsNotEmpty()
   @MinLength(8)

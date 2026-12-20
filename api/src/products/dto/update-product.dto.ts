@@ -37,7 +37,6 @@ export class UpdateProductDto {
   @IsDecimal({ force_decimal: true, decimal_digits: '2' })
   price?: string;
 
-  @ApiPropertyOptional({ minimum: 0, maximum: 2147483647 })
   @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
